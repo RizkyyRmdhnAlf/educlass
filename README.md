@@ -1,6 +1,3 @@
-# educlass
-An integrated school management platform featuring digital attendance, e-learning, and computer-based examinations for high school students.
- 
 # EduClass
 
 EduClass is an integrated digital learning platform designed for high school students and teachers. It brings attendance, classroom activities, assignments, and online examinations into a single platform.
