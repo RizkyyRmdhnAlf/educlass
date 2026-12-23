@@ -5,6 +5,9 @@
  | perubahan disimpan di tabel "settings" dan menimpa nilai di berkas ini.
  */
 return [
+    // Tombol masuk sekali klik di halaman login. Hanya untuk demo: siapa pun bisa masuk sebagai admin.
+    'demo_login' => (bool) env('DEMO_LOGIN', false),
+
     'defaults' => [
         'school_name' => 'SMA Contoh Nusantara',
 

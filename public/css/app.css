@@ -241,6 +241,10 @@ details[open] > summary { margin-bottom: 8px; }
 .login { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; background: var(--kertas); }
 .login-form { width: 100%; max-width: 400px; margin: 0 auto; padding: 40px 20px; display: grid; gap: 20px; align-content: center; }
 .login-form h1 { font-size: 1.75rem; }
+.demo-login { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--garis); }
+.demo-login h2 { font-size: 1.125rem; }
+.demo-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.demo-roles .btn { padding-inline: 8px; }
 .login-foot { background: var(--seragam); color: #fff; padding: 20px; display: grid; justify-items: center; overflow: hidden; }
 .name-grid { display: grid; grid-auto-flow: column; gap: 4px; }
 .name-grid .col { display: grid; gap: 4px; }

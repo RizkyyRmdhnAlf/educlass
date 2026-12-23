@@ -28,6 +28,9 @@ class DemoSeeder extends Seeder
 {
     public const PASSWORD = 'belajar123';
 
+    /** Akun untuk tombol demo di halaman login: username => [peran, ikon]. */
+    public const ACCOUNTS = ['siswa' => ['Siswa', 'user'], 'guru' => ['Guru', 'book'], 'admin' => ['Admin', 'shield']];
+
     private string $hash;
 
     private array $courses = [];

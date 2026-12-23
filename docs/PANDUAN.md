@@ -16,6 +16,8 @@ Butuh **PHP 8.3 atau lebih baru** dengan ekstensi pdo_sqlite, mbstring, openssl,
 | Guru Matematika | `guru` | `belajar123` |
 | Admin | `admin` | `belajar123` |
 
+Di halaman login ada tombol **Siswa**, **Guru**, dan **Admin** untuk langsung masuk tanpa mengetik. Tombol ini hanya muncul bila `DEMO_LOGIN=true` di `.env`; `educlass:install --demo` mengaktifkannya otomatis. Biarkan `false` di server sekolah.
+
 Semua nama di data demo fiktif. Satu sesi absensi dan satu ujian sengaja dibuka supaya bisa langsung dicoba. Untuk mengulang dari awal, hapus `database/database.sqlite`, lalu `php artisan educlass:install --demo`.
 
 **Mencoba dengan ponsel.** Jalankan `./jalankan.sh 0.0.0.0` lalu buka `http://IP-KOMPUTER:8000` di ponsel pada Wi-Fi yang sama. Browser hanya mengizinkan kamera di dalam aplikasi lewat HTTPS, jadi saat uji coba lokal pindai QR dengan aplikasi kamera ponsel atau ketik kodenya.

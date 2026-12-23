@@ -45,6 +45,7 @@ class Install extends Command
                 return self::FAILURE;
             }
             $this->call('db:seed', ['--class' => DemoSeeder::class, '--force' => true]);
+            $this->enableDemoLogin();
             $this->newLine();
             $this->info('Data demo siap. Kata sandi semua akun: '.DemoSeeder::PASSWORD);
             $this->table(['Peran', 'Username'], [['Admin', 'admin'], ['Guru', 'guru'], ['Siswa', 'siswa']]);
@@ -67,6 +68,15 @@ class Install extends Command
         $this->info("Admin {$data['username']} dibuat. Masuk lalu buat semester, mapel, kelas, dan akun.");
 
         return self::SUCCESS;
+    }
+
+    /** Menampilkan tombol akun demo di halaman login. */
+    private function enableDemoLogin(): void
+    {
+        $path = app()->environmentFilePath();
+        $env = (string) file_get_contents($path);
+        $new = preg_replace('/^DEMO_LOGIN=[^\r\n]*/m', 'DEMO_LOGIN=true', $env, -1, $count);
+        file_put_contents($path, $count ? $new : rtrim($env)."\n\nDEMO_LOGIN=true\n");
     }
 
     /** .env baru hanya terbaca oleh proses baru. */

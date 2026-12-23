@@ -34,4 +34,26 @@ class DemoTest extends TestCase
             $this->assertGreaterThan(15, count($seen));
         }
     }
+
+    public function test_tombol_demo_masuk_ke_setiap_peran(): void
+    {
+        config(['educlass.demo_login' => true]);
+        $this->seed(\Database\Seeders\DemoSeeder::class);
+        auth()->logout();
+        foreach (['siswa' => '/siswa', 'guru' => '/guru', 'admin' => '/admin'] as $username => $home) {
+            $html = $this->get('/masuk')->assertOk()->assertSee('name="username" value="'.$username.'"', false)->getContent();
+            preg_match('/type="hidden" name="password" value="([^"]+)"/', $html, $m);
+            $this->post('/masuk', ['username' => $username, 'password' => $m[1]])->assertRedirect('/');
+            $this->get('/')->assertRedirect($home);
+            $this->get($home)->assertOk();
+            $this->post('/keluar');
+            $this->assertGuest();
+        }
+    }
+
+    public function test_tombol_demo_tersembunyi_bila_tidak_diaktifkan(): void
+    {
+        config(['educlass.demo_login' => false]);
+        $this->get('/masuk')->assertOk()->assertDontSee('Coba akun demo')->assertDontSee(\Database\Seeders\DemoSeeder::PASSWORD);
+    }
 }
