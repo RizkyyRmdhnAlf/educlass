@@ -1,0 +1,1 @@
+<x-error-page code="419" title="Halaman sudah kedaluwarsa" :detail="isset($exception) && in_array(419, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Halaman ini terbuka terlalu lama. Kembali, muat ulang, lalu coba lagi.'" />

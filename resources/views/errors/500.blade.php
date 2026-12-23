@@ -1,0 +1,1 @@
+<x-error-page code="500" title="Terjadi kesalahan di server" :detail="isset($exception) && in_array(500, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Perubahan terakhirmu mungkin belum tersimpan. Coba lagi; jika berulang, laporkan ke admin sekolah beserta jamnya.'" />

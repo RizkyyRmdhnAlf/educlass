@@ -1,0 +1,1 @@
+<x-error-page code="503" title="Sedang dalam pemeliharaan" :detail="isset($exception) && in_array(503, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Layanan akan kembali sebentar lagi.'" />

@@ -1,0 +1,1 @@
+<x-error-page code="409" title="Belum bisa dilakukan sekarang" :detail="isset($exception) && in_array(409, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Keadaannya sudah berubah. Kembali dan muat ulang halaman.'" />

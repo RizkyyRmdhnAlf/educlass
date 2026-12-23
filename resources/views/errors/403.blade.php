@@ -1,0 +1,1 @@
+<x-error-page code="403" title="Halaman ini tidak bisa kamu buka" :detail="isset($exception) && in_array(403, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Akunmu tidak punya akses ke data ini. Jika seharusnya bisa, hubungi admin sekolah.'" />

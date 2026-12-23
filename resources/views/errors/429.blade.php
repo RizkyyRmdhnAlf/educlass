@@ -1,0 +1,1 @@
+<x-error-page code="429" title="Terlalu banyak permintaan" :detail="isset($exception) && in_array(429, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Tunggu sebentar, lalu coba lagi.'" />

@@ -1,0 +1,1 @@
+<x-error-page code="404" title="Halaman tidak ditemukan" :detail="isset($exception) && in_array(404, [403, 409]) && $exception->getMessage() && ! str_contains($exception->getMessage(), 'unauthorized') ? $exception->getMessage() : 'Tautannya mungkin salah atau isinya sudah dihapus.'" />
